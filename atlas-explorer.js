@@ -86,7 +86,7 @@
     if(!g){const entry=el('section','exBrowseDirections');entry.append(heading(tr('继续探索','Explore further')));const links=el('div','exPerspectiveLinks');['orders','families','levels','habitats','provinces'].forEach((type,i)=>{const b=btn('',()=>bridge.mode(type),'exPerspective');b.append(el('span','exIndex','0'+(i+1)),el('strong','',tr(...words[type])),el('span','',A().groups(type).length+tr('个分组 →',' groups →')));links.append(b);});entry.append(links);page.append(entry);}
     panel.append(page);
   }
-  function glyph(b){const mode=$('displaySwitch').value,pal=window.AtlasView.palette(b);if(mode==='tiles'){const n=el('div','exSwatches');pal.forEach(c=>{const x=el('span');x.style.background=c.hex;n.append(x);});return n;}return mode==='pie'?window.AtlasPie.draw(b,pal):window.AtlasShapes.draw(b,mode,pal);}
+  function glyph(b){const mode=$('displaySwitch').value;if(mode==='photos')return window.AtlasView.photo(b);const pal=window.AtlasView.palette(b);if(mode==='tiles'){const n=el('div','exSwatches');pal.forEach(c=>{const x=el('span');x.style.background=c.hex;n.append(x);});return n;}return mode==='pie'?window.AtlasPie.draw(b,pal):window.AtlasShapes.draw(b,mode,pal);}
   function renderCustom(){
     const previousLeft=custom.querySelector('.exGroupRail')?.scrollLeft||0;
     custom.replaceChildren();const g=scopeGroup(),groups=g?[g]:A().groups(state.mode);

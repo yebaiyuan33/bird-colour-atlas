@@ -6,7 +6,19 @@
   const I=window.AtlasI18n, t=I.t, taxon=I.taxon, birdName=I.birdName;
   const species=n=>t("species",{n});
   const colorMode=()=>$("colorSort").value;
-  window.AtlasView={palette:bird=>window.AtlasSort.palette(bird,colorMode())};
+  window.AtlasView={
+    palette:bird=>window.AtlasSort.palette(bird,colorMode()),
+    photo:bird=>{
+      const image=document.createElement("img");
+      image.className="birdPhoto";
+      image.src=bird.assets[1];
+      image.alt="";
+      image.loading="lazy";
+      image.decoding="async";
+      image.draggable=false;
+      return image;
+    }
+  };
   const grid = $("grid");
   const viewport = grid.parentElement;
   const detail = $("detailDialog");
@@ -48,8 +60,15 @@
   let ribbon = false, ribbonRows = 0, ribbonDrag = null, suppressRibbonClick = false;
   const familyMode = () => activeMode === "families";
   const familyOrder = () => $("familyOrderField").querySelector("input:checked").value;
-  const shapesShown = () => ["wings","mosaic","pie"].includes(grid.dataset.display);
-  const drawGlyph=(bird,mode,palette)=>mode==="pie"?window.AtlasPie.draw(bird,palette):window.AtlasShapes.draw(bird,mode,palette);
+  const shapesShown = () => ["wings","mosaic","pie","photos"].includes(grid.dataset.display);
+  const drawGlyph=(bird,mode,palette)=>{
+    if(mode==="photos"){
+      const image=window.AtlasView.photo(bird);
+      image.classList.add("wingGlyph");
+      return image;
+    }
+    return mode==="pie"?window.AtlasPie.draw(bird,palette):window.AtlasShapes.draw(bird,mode,palette);
+  };
   // Fit square silhouettes to both axes, including the space between neighbours.
   function wingGrid(width, height, count, gap) {
     let best = {columns:1, size:0};
@@ -143,7 +162,7 @@
   function clearTip() { $("tip").hidden = true; }
   function showTip(bird, x, y) {
     const tip = $("tip");
-    tip.textContent = pad(bird.id) + "　" + birdName(bird) + "　" + taxon(bird.fam) + (shapesShown() && !window.AtlasShapes.shares(bird) ? " · "+t("sharesMissing") : "");
+    tip.textContent = pad(bird.id) + "　" + birdName(bird) + "　" + taxon(bird.fam) + (shapesShown() && grid.dataset.display!=="photos" && !window.AtlasShapes.shares(bird) ? " · "+t("sharesMissing") : "");
     tip.hidden = false;
     tip.style.left = Math.max(3, Math.min(innerWidth-tip.offsetWidth-4, x+10)) + "px";
     tip.style.top = (y>tip.offsetHeight+12 ? y-tip.offsetHeight-8 : Math.min(innerHeight-tip.offsetHeight-2, y+15)) + "px";
@@ -620,14 +639,14 @@
     title.textContent=t("comparisonPalette");scale.textContent=t("comparisonShares");
     heading.append(title,scale);
     visual.className="comparisonVisual";
-    caption.textContent=t(grid.dataset.display==="wings"?"fiveWings":grid.dataset.display==="mosaic"?"areaMosaic":grid.dataset.display==="pie"?"colourPie":"colourTiles");
+    caption.textContent=t(grid.dataset.display==="wings"?"fiveWings":grid.dataset.display==="mosaic"?"areaMosaic":grid.dataset.display==="pie"?"colourPie":grid.dataset.display==="photos"?"birdPhotos":"colourTiles");
     visual.append(body,caption);
     codes.className="comparisonHex";codes.dataset.id=bird.id;
     codes.setAttribute("aria-label",t("comparisonShares"));paintHexCodes(codes,bird);
     panel.append(heading,visual,codes);section.append(panel);
   }
   function setDisplay(mode) {
-    grid.dataset.display=["tiles","wings","mosaic","pie"].includes(mode)?mode:"wings";
+    grid.dataset.display=["tiles","wings","mosaic","pie","photos"].includes(mode)?mode:"wings";
     $("displaySwitch").value=grid.dataset.display;
   }
   $("displaySwitch").onchange=()=>{

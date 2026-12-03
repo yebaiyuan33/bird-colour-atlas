@@ -12,7 +12,7 @@
     background:["背景","Background"], darkBackground:["深色","Dark"], whiteBackground:["白色","White"], photoSource:["照片来源","Photo source"],
     levelOverview:["全局","Overview"], levelLarge:["放大","Enlarged"], levelDisplay:["等级视图","Protection level view"],
     orderCount:["{n} 目","{n} orders"], scrollOrders:["横向浏览各目","Browse orders horizontally"],
-    display:["显示","Display"], colourTiles:["色块","Tiles"], fiveWings:["羽翼色谱","Wing palette"], areaMosaic:["色彩占比图","Colour proportions"],
+    display:["显示","Display"], birdPhotos:["照片","Photos"], colourTiles:["色块","Tiles"], fiveWings:["羽翼色谱","Wing palette"], areaMosaic:["色彩占比图","Colour proportions"],
     tileMapping:["五色取自当前照片的自动分割前景；等宽色块不表示占比。","Five colours from the automatically segmented foreground in this photograph; equal-width tiles do not encode proportions."],
     wingMapping:["羽长显示同一照片自动分割前景的相对占比；各鸟最长羽片等长，跨鸟请比较百分比。羽片面积不表示占比。","Feather lengths show relative shares of the automatically segmented foreground within each photograph. Every bird has the same longest feather; compare percentages across birds. Feather area does not encode share."],
     mosaicMapping:["每块面积等于该颜色在当前照片自动分割前景中的像素占比。","Each rectangle’s area equals its colour’s pixel share in the automatically segmented foreground of this photograph."],
